@@ -4,6 +4,7 @@ data/
 doc/
 
 # Modèles entraînés
+models/
 *.pt
 *.pth
 *.bin
@@ -30,3 +31,4 @@ desktop.ini
 # IDE
 .vscode/
 .idea/
+.claude/
