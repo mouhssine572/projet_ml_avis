@@ -149,6 +149,7 @@ Les modèles s'entraînent dans les notebooks :
 └── models/           modèles entraînés (non versionnés)
 ```
 
-## Équipe
+## Contexte
 
-Projet réalisé en équipe dans le cadre de la SAÉ du semestre 6.
+Projet réalisé en équipe dans le cadre de la SAÉ du semestre 6 du BUT Informatique,
+parcours AGED (Administration, gestion et exploitation des données), à l'IUT Paul Sabatier (Toulouse).
