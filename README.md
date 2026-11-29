@@ -1,1 +1,154 @@
-# sae6
+# Prédire la note d'un avis de livre à partir de son texte
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+
+À partir du texte d'un avis Amazon sur un livre, le modèle prédit la note donnée
+(de 1 à 5 étoiles). Le projet compare des approches de plus en plus riches, du TF-IDF
+au fine-tuning de BERT, toutes évaluées sur le même jeu de test.
+
+**Meilleur résultat : BERT fine-tuné, F1 macro de 0,57 en 5 classes et 86,6 % d'accuracy
+en 3 classes** (négatif / neutre / positif), contre 0,15 pour un modèle qui prédit toujours 5.
+
+Exemples de prédictions du modèle BERT (probabilité de la note prédite) :
+
+| Avis | Note prédite |
+|---|---|
+| *Waste of money, the plot is predictable and the characters are flat.* | **1 ★** (91 %) |
+| *Not bad, but the second half drags and the ending felt rushed.* | **3 ★** (85 %) |
+| *A wonderful story, I highly recommend it to anyone who loves history.* | **5 ★** (89 %) |
+
+## Les données
+
+[Amazon Books Reviews](https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews) :
+environ 3 millions d'avis (titre du livre, résumé de l'avis, texte, note).
+
+![Distribution des notes](results/figures/distribution_notes.png)
+
+Les notes sont très déséquilibrées : 60 % des avis donnent 5 étoiles. C'est ce qui guide
+les choix d'évaluation :
+
+- **F1 macro comme métrique principale** : chaque note pèse autant. L'accuracy seule
+  récompenserait un modèle qui prédit presque toujours 5 (59,6 % d'accuracy sans rien apprendre).
+- **Train équilibré** (20 000 avis par note), **validation et test avec la distribution réelle**.
+- **Découpage sur une empreinte du texte** : le dataset contient beaucoup d'avis en double
+  (le même avis recopié pour plusieurs éditions d'un livre). Un tirage aléatoire classique
+  aurait mis des avis identiques dans le train et le test, et gonflé les résultats.
+
+Les mots les plus caractéristiques des avis négatifs (1-2 ★) et positifs (4-5 ★) :
+
+| Avis négatifs | Avis positifs |
+|---|---|
+| ![Nuage de mots des avis négatifs](results/figures/nuage_negatif.png) | ![Nuage de mots des avis positifs](results/figures/nuage_positif.png) |
+
+## Résultats
+
+Tous les modèles sont évalués sur le même jeu de test : 20 635 avis jamais vus pendant l'entraînement.
+
+| Modèle | F1 macro (5 classes) | Accuracy (5 classes) | F1 macro (3 classes) | Accuracy (3 classes) |
+|---|---|---|---|---|
+| **BERT fine-tuné** | **0.571** | **66.6 %** | **0.726** | **86.6 %** |
+| TF-IDF optimisé + LinearSVC | 0.516 | 64.0 % | 0.669 | 83.4 % |
+| TF-IDF optimisé + Régression logistique | 0.514 | 61.8 % | 0.671 | 83.1 % |
+| TF-IDF optimisé + Naive Bayes | 0.488 | 62.5 % | 0.644 | 82.5 % |
+| TF-IDF + régression logistique | 0.458 | 56.6 % | 0.617 | 79.1 % |
+| MiniLM + régression logistique | 0.409 | 51.9 % | 0.565 | 74.8 % |
+| MiniLM - similarité (sans entraînement) | 0.340 | 46.3 % | 0.495 | 69.2 % |
+| TF-IDF + KNN | 0.242 | 29.9 % | 0.377 | 50.3 % |
+| Baseline - aléatoire | 0.197 | 40.6 % | 0.329 | 64.6 % |
+| Baseline - classe majoritaire | 0.149 | 59.6 % | 0.294 | 79.0 % |
+
+<p align="center">
+  <img src="results/figures/comparaison_modeles.png" alt="Comparaison des modèles" width="49%">
+  <img src="results/figures/confusion_bert_fine_tune.png" alt="Matrice de confusion de BERT" width="45%">
+</p>
+
+Détail des modèles :
+
+- **TF-IDF + modèles linéaires** : nettoyage du texte, unigrammes et bigrammes, stopwords
+  qui gardent les négations (« not good » ≠ « good »). Passer de la version de référence à la
+  version optimisée fait gagner 6 points de F1 macro (0,46 → 0,52).
+- **MiniLM** : embeddings de phrases (`all-MiniLM-L6-v2`), d'abord par similarité avec une
+  phrase de référence par note, puis avec une régression logistique entraînée dessus.
+- **BERT** (`bert-base-uncased`) fine-tuné sur les 100 000 avis du train, avis coupés à 128 tokens.
+
+## Ce que montre l'analyse des erreurs
+
+L'[analyse des erreurs de BERT](BERT/analyseErreursBERT.ipynb) montre que :
+
+- **94,6 % des prédictions sont exactes ou à une étoile près**, seulement 1,8 % se trompent
+  de 3 étoiles ou plus.
+- **La confusion entre 4 et 5 étoiles représente la moitié des erreurs.** Rien dans le texte
+  ne distingue vraiment un 4 d'un 5 : ça dépend surtout de l'habitude de notation du lecteur.
+  C'est pour ça que les résultats sont aussi donnés en 3 classes.
+- **Les avis longs sont moins bien classés** (F1 de 0,61 entre 78 et 121 mots, 0,52 au-delà
+  de 206 mots) : avec 128 tokens, le modèle ne voit que le début de l'avis, alors que l'avis
+  final est souvent donné à la fin.
+- **Une partie des grosses erreurs vient des données** : des avis clairement positifs notés
+  1 étoile, très probablement une erreur de l'utilisateur. Ici, c'est le modèle qui a raison.
+
+<p align="center">
+  <img src="results/figures/bert_f1_par_longueur.png" alt="F1 de BERT selon la longueur des avis" width="60%">
+</p>
+
+## Ce que j'ai appris
+
+- **Construire une évaluation fiable avant de chercher le meilleur modèle.** La première
+  version du projet avait une fuite de données (avis en double entre train et test) et une
+  évaluation différente pour chaque modèle : les chiffres n'étaient pas comparables.
+- **Choisir la métrique selon les données** : sur des classes déséquilibrées, l'accuracy
+  est trompeuse, une baseline qui prédit toujours 5 atteint déjà 60 %.
+- **Un modèle classique bien réglé reste solide** : le TF-IDF optimisé n'est qu'à 5 points
+  de BERT, pour un entraînement de moins d'une minute sur CPU, sans GPU.
+- **Analyser les erreurs plutôt que s'arrêter à un score**, pour savoir si la limite vient
+  du modèle ou du problème lui-même.
+
+**Limites et pistes** : traiter les avis longs (`max_len` plus grand ou découpage en morceaux),
+essayer un modèle plus grand comme RoBERTa (le notebook est prêt), et utiliser une métrique
+qui tient compte de l'écart en étoiles (se tromper d'une étoile est moins grave que de quatre).
+
+## Lancer le projet
+
+```bash
+git clone https://github.com/mouhssine572/projet_ml_avis.git
+cd projet_ml_avis
+python -m venv .venv
+.venv\Scripts\activate          # Windows (Linux / macOS : source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+Télécharger `Books_rating.csv` depuis [Kaggle](https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews)
+et le placer dans `data/raw/Books_rating_t.csv`, puis :
+
+```bash
+python -m src.prepare_data      # crée les jeux train / validation / test
+python -m src.baseline          # baselines
+python -m src.report            # tableau et graphique de comparaison
+python -m src.figures_donnees   # graphiques sur les données
+```
+
+Les modèles s'entraînent dans les notebooks :
+
+| Notebook | Contenu | Matériel |
+|---|---|---|
+| [MachineLearning.ipynb](MachineLearning.ipynb) | TF-IDF, régression logistique, LinearSVC, Naive Bayes, KNN | CPU |
+| [LLM/analyseminilmsaes6 (1).ipynb](LLM/) | MiniLM : similarité et régression logistique | CPU |
+| [BERT/entrainementBERT.ipynb](BERT/entrainementBERT.ipynb) | Fine-tuning de BERT / RoBERTa / DistilBERT | GPU (Colab ou Kaggle) |
+| [BERT/analyseErreursBERT.ipynb](BERT/analyseErreursBERT.ipynb) | Analyse des erreurs de BERT | CPU |
+
+## Organisation du dépôt
+
+```
+├── src/              code commun : préparation des données, évaluation, graphiques
+├── BERT/             fine-tuning et analyse des erreurs
+├── LLM/              embeddings MiniLM
+├── results/          métriques (JSON), tableau comparatif et figures
+├── data/             données (non versionnées)
+└── models/           modèles entraînés (non versionnés)
+```
+
+## Équipe
+
+Projet réalisé en équipe dans le cadre de la SAÉ du semestre 6.
