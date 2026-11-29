@@ -101,7 +101,7 @@ L'[analyse des erreurs de BERT](BERT/analyseErreursBERT.ipynb) montre que :
 - **Choisir la métrique selon les données** : sur des classes déséquilibrées, l'accuracy
   est trompeuse, une baseline qui prédit toujours 5 atteint déjà 60 %.
 - **Un modèle classique bien réglé reste solide** : le TF-IDF optimisé n'est qu'à 5 points
-  de BERT, pour un entraînement de moins d'une minute sur CPU, sans GPU.
+  de BERT, pour un entraînement d'environ une minute sur CPU, sans GPU.
 - **Analyser les erreurs plutôt que s'arrêter à un score**, pour savoir si la limite vient
   du modèle ou du problème lui-même.
 
