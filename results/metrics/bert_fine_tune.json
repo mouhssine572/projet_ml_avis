@@ -1,0 +1,15 @@
+{
+  "modele": "BERT fine-tuné",
+  "n_test": 20635,
+  "accuracy": 0.6658,
+  "f1_macro": 0.5713,
+  "f1_par_note": {
+    "1": 0.676,
+    "2": 0.4578,
+    "3": 0.4578,
+    "4": 0.4566,
+    "5": 0.8083
+  },
+  "accuracy_3_classes": 0.8661,
+  "f1_macro_3_classes": 0.7263
+}
