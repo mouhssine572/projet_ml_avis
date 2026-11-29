@@ -10,8 +10,12 @@ En 3 classes : négatif (1-2), neutre (3), positif (4-5).
 | Modèle | F1 macro (5 classes) | Accuracy (5 classes) | F1 macro (3 classes) | Accuracy (3 classes) |
 |---|---|---|---|---|
 | BERT fine-tuné | 0.571 | 66.6 % | 0.726 | 86.6 % |
+| TF-IDF optimisé + LinearSVC | 0.516 | 64.0 % | 0.669 | 83.4 % |
+| TF-IDF optimisé + Régression logistique | 0.514 | 61.8 % | 0.671 | 83.1 % |
+| TF-IDF optimisé + Naive Bayes | 0.488 | 62.5 % | 0.644 | 82.5 % |
 | TF-IDF + régression logistique | 0.458 | 56.6 % | 0.617 | 79.1 % |
-| MiniLM - similarité (sans entraînement) | 0.339 | 46.6 % | 0.492 | 68.2 % |
+| MiniLM + régression logistique | 0.409 | 51.9 % | 0.565 | 74.8 % |
+| MiniLM - similarité (sans entraînement) | 0.340 | 46.3 % | 0.495 | 69.2 % |
 | TF-IDF + KNN | 0.242 | 29.9 % | 0.377 | 50.3 % |
 | Baseline - aléatoire | 0.197 | 40.6 % | 0.329 | 64.6 % |
 | Baseline - classe majoritaire | 0.149 | 59.6 % | 0.294 | 79.0 % |
