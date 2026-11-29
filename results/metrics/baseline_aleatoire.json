@@ -1,0 +1,15 @@
+{
+  "modele": "Baseline - aléatoire",
+  "n_test": 20635,
+  "accuracy": 0.4065,
+  "f1_macro": 0.1969,
+  "f1_par_note": {
+    "1": 0.065,
+    "2": 0.0466,
+    "3": 0.0792,
+    "4": 0.2001,
+    "5": 0.5935
+  },
+  "accuracy_3_classes": 0.6461,
+  "f1_macro_3_classes": 0.3294
+}
