@@ -1,0 +1,15 @@
+{
+  "modele": "TF-IDF + régression logistique",
+  "n_test": 20635,
+  "accuracy": 0.566,
+  "f1_macro": 0.4577,
+  "f1_par_note": {
+    "1": 0.5497,
+    "2": 0.3108,
+    "3": 0.321,
+    "4": 0.3758,
+    "5": 0.731
+  },
+  "accuracy_3_classes": 0.7913,
+  "f1_macro_3_classes": 0.6172
+}
