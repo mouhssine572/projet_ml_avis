@@ -1,2 +1,32 @@
+# Données (trop volumineuses pour GitHub, à télécharger séparément)
+*.csv
 data/
 doc/
+
+# Modèles entraînés
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.pkl
+*.h5
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Fichiers temporaires Office / système
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
