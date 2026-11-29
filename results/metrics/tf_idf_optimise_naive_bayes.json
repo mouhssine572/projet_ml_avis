@@ -1,0 +1,15 @@
+{
+  "modele": "TF-IDF optimisé + Naive Bayes",
+  "n_test": 20635,
+  "accuracy": 0.6249,
+  "f1_macro": 0.4877,
+  "f1_par_note": {
+    "1": 0.5629,
+    "2": 0.3473,
+    "3": 0.3565,
+    "4": 0.3815,
+    "5": 0.7905
+  },
+  "accuracy_3_classes": 0.8249,
+  "f1_macro_3_classes": 0.6438
+}

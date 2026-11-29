@@ -1,0 +1,15 @@
+{
+  "modele": "TF-IDF optimisé + LinearSVC",
+  "n_test": 20635,
+  "accuracy": 0.6405,
+  "f1_macro": 0.5164,
+  "f1_par_note": {
+    "1": 0.5944,
+    "2": 0.3745,
+    "3": 0.3952,
+    "4": 0.4203,
+    "5": 0.7976
+  },
+  "accuracy_3_classes": 0.8341,
+  "f1_macro_3_classes": 0.6692
+}
