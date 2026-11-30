@@ -15,10 +15,14 @@ pourrait aussi se retrouver dans le train.
 
 import pandas as pd
 
-from src.config import RAW_FILE, SEED, SPLITS_DIR
+from src.config import RAW_FILES, SEED, SPLITS_DIR
 
 COLUMNS = ["Id", "Titre", "User_id", "revue/score", "revue/résumé", "revue/texte"]
 TEXT_COLUMNS = ["Titre", "revue/résumé", "revue/texte"]
+
+# Noms des colonnes dans le fichier Kaggle d'origine -> noms utilisés dans le projet
+COLONNES_KAGGLE = {"Title": "Titre", "review/score": "revue/score",
+                   "review/summary": "revue/résumé", "review/text": "revue/texte"}
 
 N_BUCKETS = 1000
 TEST_BUCKETS = (0, 10)       # ~1 % des avis
@@ -33,12 +37,30 @@ def in_range(buckets, bounds):
     return (buckets >= bounds[0]) & (buckets < bounds[1])
 
 
+def find_raw_file():
+    for path in RAW_FILES:
+        if path.exists():
+            return path
+    raise FileNotFoundError(
+        "Fichier brut introuvable : télécharger Books_rating.csv depuis "
+        "https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews "
+        f"et le placer dans {RAW_FILES[-1].parent}"
+    )
+
+
 def read_raw():
     """Lit le fichier brut par morceaux et répartit les avis dans les 3 jeux."""
     parts = {"train": [], "val": [], "test": []}
     n_rows = 0
 
-    for chunk in pd.read_csv(RAW_FILE, usecols=COLUMNS, chunksize=CHUNK_SIZE):
+    path = find_raw_file()
+    entete = pd.read_csv(path, nrows=0).columns
+    renommage = COLONNES_KAGGLE if "review/text" in entete else {}
+    colonnes = [c for c in entete if renommage.get(c, c) in COLUMNS]
+    print(f"Lecture de {path.name}")
+
+    for chunk in pd.read_csv(path, usecols=colonnes, chunksize=CHUNK_SIZE):
+        chunk = chunk.rename(columns=renommage)
         n_rows += len(chunk)
         chunk = chunk.dropna(subset=["revue/score", "revue/texte"])
         chunk[TEXT_COLUMNS] = chunk[TEXT_COLUMNS].fillna("")

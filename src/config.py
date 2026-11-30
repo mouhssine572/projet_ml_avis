@@ -3,7 +3,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = ROOT / "data"
-RAW_FILE = DATA_DIR / "raw" / "Books_rating_t.csv"
+# Fichier Books_rating.csv du dataset Kaggle, colonnes d'origine (anglais) ou traduites (_t)
+RAW_FILES = [DATA_DIR / "raw" / "Books_rating_t.csv", DATA_DIR / "raw" / "Books_rating.csv"]
 SPLITS_DIR = DATA_DIR / "splits"
 
 MODELS_DIR = ROOT / "models"
