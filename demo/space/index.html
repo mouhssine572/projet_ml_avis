@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prédire la note d'un avis de livre</title>
+<style>
+  :root {
+    --fond: #f7f7f5; --carte: #ffffff; --texte: #1d1d1f; --secondaire: #666;
+    --bordure: #e2e2e0; --accent: #257de0; --barre: #dde8f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #161618; --carte: #1f1f22; --texte: #ececec; --secondaire: #a0a0a0;
+            --bordure: #333; --accent: #5a9ef0; --barre: #26354a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; }
+  .intro { color: var(--secondaire); margin: 0 0 24px; }
+  .intro a { color: var(--accent); }
+  .carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: 12px; padding: 20px; }
+  label { font-weight: 600; display: block; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 120px; padding: 12px; font: inherit; color: inherit;
+             background: var(--fond); border: 1px solid var(--bordure); border-radius: 8px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .exemples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .exemples button { font: inherit; font-size: .85rem; color: var(--texte); background: var(--fond);
+                     border: 1px solid var(--bordure); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .exemples button:hover { border-color: var(--accent); }
+  #predire { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0;
+             border-radius: 8px; padding: 10px 20px; cursor: pointer; }
+  #predire:disabled { opacity: .5; cursor: wait; }
+  #statut { color: var(--secondaire); font-size: .9rem; margin-left: 12px; }
+  #resultat { margin-top: 24px; }
+  .note { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+  .ligne { display: grid; grid-template-columns: 48px 1fr 52px; align-items: center; gap: 10px; margin: 6px 0; }
+  .piste { background: var(--barre); border-radius: 4px; height: 14px; overflow: hidden; }
+  .remplissage { background: var(--accent); height: 100%; border-radius: 4px; transition: width .3s; }
+  .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--secondaire); }
+  .pied { color: var(--secondaire); font-size: .85rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prédire la note d'un avis de livre</h1>
+  <p class="intro">
+    Un modèle BERT fine-tuné sur 100 000 avis Amazon de livres prédit la note donnée par le lecteur,
+    de 1 à 5 étoiles. Le modèle tourne directement dans votre navigateur.
+    <a href="https://github.com/mouhssine572/projet_ml_avis">Code du projet</a>
+  </p>
+
+  <div class="carte">
+    <label for="avis">Avis (en anglais)</label>
+    <textarea id="avis" placeholder="Écrire un avis sur un livre..."></textarea>
+    <div class="exemples" id="exemples"></div>
+    <button id="predire" disabled>Prédire la note</button>
+    <span id="statut">Chargement du modèle (environ 110 Mo, une seule fois)...</span>
+    <div id="resultat" aria-live="polite"></div>
+  </div>
+
+  <p class="pied">
+    Sur le jeu de test (20 635 avis) : F1 macro de 0,57 en 5 classes, 86,6 % d'accuracy en
+    négatif / neutre / positif. Version compressée du modèle (int8) pour le navigateur.
+  </p>
+</main>
+
+<script type="module">
+import { AutoModelForSequenceClassification, AutoTokenizer }
+  from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+
+const MODELE = "mouhssineB/bert-avis-livres";
+const MAX_LEN = 128;  // longueur utilisée pendant l'entraînement
+
+const EXEMPLES = [
+  "A wonderful story, I highly recommend it to anyone who loves history.",
+  "Not bad, but the second half drags and the ending felt rushed.",
+  "Waste of money, the plot is predictable and the characters are flat.",
+  "Good read, but I expected more from this author after his first book.",
+];
+
+const avis = document.getElementById("avis");
+const bouton = document.getElementById("predire");
+const statut = document.getElementById("statut");
+const resultat = document.getElementById("resultat");
+
+for (const texte of EXEMPLES) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = texte.length > 40 ? texte.slice(0, 40) + "…" : texte;
+  b.title = texte;
+  b.onclick = () => { avis.value = texte; if (!bouton.disabled) predire(); };
+  document.getElementById("exemples").append(b);
+}
+
+let tokenizer, model;
+try {
+  [tokenizer, model] = await Promise.all([
+    AutoTokenizer.from_pretrained(MODELE),
+    AutoModelForSequenceClassification.from_pretrained(MODELE, { dtype: "q8" }),
+  ]);
+  bouton.disabled = false;
+  statut.textContent = "Modèle prêt.";
+} catch (e) {
+  statut.textContent = "Impossible de charger le modèle : " + e.message;
+}
+
+function softmax(valeurs) {
+  const max = Math.max(...valeurs);
+  const exps = valeurs.map(v => Math.exp(v - max));
+  const somme = exps.reduce((a, b) => a + b, 0);
+  return exps.map(v => v / somme);
+}
+
+async function predire() {
+  const texte = avis.value.trim();
+  if (!texte) { resultat.innerHTML = ""; return; }
+  bouton.disabled = true;
+  const entrees = tokenizer(texte, { truncation: true, max_length: MAX_LEN });
+  const { logits } = await model(entrees);
+  const probas = softmax(Array.from(logits.data));
+  const note = probas.indexOf(Math.max(...probas)) + 1;
+
+  resultat.innerHTML = `<div class="note">${"★".repeat(note)}${"☆".repeat(5 - note)} &nbsp;${note} / 5</div>`;
+  probas.forEach((p, i) => {
+    const ligne = document.createElement("div");
+    ligne.className = "ligne";
+    ligne.innerHTML = `<span>${i + 1} ★</span>
+      <div class="piste"><div class="remplissage" style="width:${(p * 100).toFixed(1)}%"></div></div>
+      <span class="pct">${Math.round(p * 100)} %</span>`;
+    resultat.append(ligne);
+  });
+  bouton.disabled = false;
+}
+
+bouton.onclick = predire;
+avis.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) predire(); });
+</script>
+</body>
+</html>
