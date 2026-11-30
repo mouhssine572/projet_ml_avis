@@ -5,6 +5,7 @@
 ![Hugging Face](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-green)
+[![Démo](https://img.shields.io/badge/D%C3%A9mo-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/mouhssineB/note-avis-livres)
 
 À partir du texte d'un avis Amazon sur un livre, le modèle prédit la note donnée
 (de 1 à 5 étoiles). Le projet compare des approches de plus en plus riches, du TF-IDF
@@ -23,8 +24,12 @@ Exemples de prédictions du modèle BERT (probabilité de la note prédite) :
 
 ## Démo
 
-Une interface Gradio permet de tester le modèle sur n'importe quel avis : elle affiche la note
-prédite et la probabilité de chaque note.
+**[Tester le modèle en ligne](https://huggingface.co/spaces/mouhssineB/note-avis-livres)** : on écrit
+un avis, la page affiche la note prédite et la probabilité de chaque note. Le modèle
+([mouhssineB/bert-avis-livres](https://huggingface.co/mouhssineB/bert-avis-livres)) tourne directement
+dans le navigateur, dans une version compressée.
+
+En local, avec le modèle complet :
 
 ```bash
 python demo/app.py   # puis ouvrir http://127.0.0.1:7860
@@ -156,7 +161,7 @@ L'exploration et l'entraînement des modèles se font dans les notebooks :
 ```
 ├── notebooks/        exploration, puis un notebook par famille de modèles (numérotés)
 ├── src/              code commun : préparation des données, évaluation, graphiques
-├── demo/             démo Gradio et mise en ligne sur Hugging Face
+├── demo/             démo locale (Gradio), démo en ligne (demo/space/) et mise en ligne
 ├── results/          métriques (JSON), tableau comparatif et figures
 ├── data/             données (non versionnées)
 └── models/           modèles entraînés (non versionnés)
