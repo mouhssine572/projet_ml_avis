@@ -129,7 +129,7 @@ pip install -r requirements.txt
 ```
 
 Télécharger `Books_rating.csv` depuis [Kaggle](https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews)
-et le placer dans `data/raw/`, puis :
+(et `books_data.csv` pour le notebook d'exploration) et les placer dans `data/raw/`, puis :
 
 ```bash
 python -m src.prepare_data      # crée les jeux train / validation / test
