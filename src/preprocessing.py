@@ -13,7 +13,7 @@ STOP_WORDS = sorted(ENGLISH_STOP_WORDS - MOTS_A_GARDER)
 
 
 def clean_text(text):
-    """Nettoyage du texte (repris de TraitementText.ipynb) : minuscules,
+    """Nettoyage du texte (repris de notebooks/02_pretraitement.ipynb) : minuscules,
     suppression des balises HTML et de tout ce qui n'est pas une lettre."""
     if not isinstance(text, str):
         return ""

@@ -85,7 +85,7 @@ Détail des modèles :
 
 ## Ce que montre l'analyse des erreurs
 
-L'[analyse des erreurs de BERT](BERT/analyseErreursBERT.ipynb) montre que :
+L'[analyse des erreurs de BERT](notebooks/07_bert_analyse_erreurs.ipynb) montre que :
 
 - **94,6 % des prédictions sont exactes ou à une étoile près**, seulement 1,8 % se trompent
   de 3 étoiles ou plus.
@@ -138,21 +138,24 @@ python -m src.report            # tableau et graphique de comparaison
 python -m src.figures_donnees   # graphiques sur les données
 ```
 
-Les modèles s'entraînent dans les notebooks :
+L'exploration et l'entraînement des modèles se font dans les notebooks :
 
 | Notebook | Contenu | Matériel |
 |---|---|---|
-| [MachineLearning.ipynb](MachineLearning.ipynb) | TF-IDF, régression logistique, LinearSVC, Naive Bayes, KNN | CPU |
-| [LLM/analyseminilmsaes6 (1).ipynb](LLM/) | MiniLM : similarité et régression logistique | CPU |
-| [BERT/entrainementBERT.ipynb](BERT/entrainementBERT.ipynb) | Fine-tuning de BERT / RoBERTa / DistilBERT | GPU (Colab ou Kaggle) |
-| [BERT/analyseErreursBERT.ipynb](BERT/analyseErreursBERT.ipynb) | Analyse des erreurs de BERT | CPU |
+| [01_exploration](notebooks/01_exploration.ipynb) | Exploration des données : notes, livres, genres, corrélations | CPU |
+| [02_pretraitement](notebooks/02_pretraitement.ipynb) | Premier prétraitement du texte : nettoyage, stopwords, lemmatisation | CPU |
+| [03_ml_classique](notebooks/03_ml_classique.ipynb) | TF-IDF, régression logistique, LinearSVC, Naive Bayes, KNN | CPU |
+| [04_minilm](notebooks/04_minilm.ipynb) | MiniLM : similarité et régression logistique | CPU |
+| [05_bert_entrainement](notebooks/05_bert_entrainement.ipynb) | Fine-tuning de BERT / RoBERTa / DistilBERT | GPU (Colab ou Kaggle) |
+| [06_bert_predictions](notebooks/06_bert_predictions.ipynb) | Évaluation du modèle enregistré et prédictions sur de nouveaux avis | CPU ou GPU |
+| [07_bert_analyse_erreurs](notebooks/07_bert_analyse_erreurs.ipynb) | Analyse des erreurs de BERT | CPU |
 
 ## Organisation du dépôt
 
 ```
+├── notebooks/        exploration, puis un notebook par famille de modèles (numérotés)
 ├── src/              code commun : préparation des données, évaluation, graphiques
-├── BERT/             fine-tuning et analyse des erreurs
-├── LLM/              embeddings MiniLM
+├── demo/             démo Gradio et mise en ligne sur Hugging Face
 ├── results/          métriques (JSON), tableau comparatif et figures
 ├── data/             données (non versionnées)
 └── models/           modèles entraînés (non versionnés)
