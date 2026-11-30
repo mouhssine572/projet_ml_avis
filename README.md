@@ -20,6 +20,15 @@ Exemples de prédictions du modèle BERT (probabilité de la note prédite) :
 | *Not bad, but the second half drags and the ending felt rushed.* | **3 ★** (85 %) |
 | *A wonderful story, I highly recommend it to anyone who loves history.* | **5 ★** (89 %) |
 
+## Démo
+
+Une interface Gradio permet de tester le modèle sur n'importe quel avis : elle affiche la note
+prédite et la probabilité de chaque note.
+
+```bash
+python demo/app.py   # puis ouvrir http://127.0.0.1:7860
+```
+
 ## Les données
 
 [Amazon Books Reviews](https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews) :
