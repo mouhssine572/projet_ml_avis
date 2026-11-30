@@ -1,5 +1,7 @@
 # 📚 Prédire la note d'un avis de livre à partir de son texte
 
+![Prédire la note d'un avis de livre : exemples de prédictions et comparaison des modèles](results/figures/banniere.png)
+
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black)
