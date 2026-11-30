@@ -11,3 +11,4 @@ transformers>=4.45
 sentence-transformers>=3.0
 tqdm>=4.66
 jupyter
+gradio>=5.0
