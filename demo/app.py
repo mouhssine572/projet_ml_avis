@@ -1,9 +1,10 @@
-"""Démo : prédire la note d'un avis de livre (1 à 5 étoiles) avec le modèle BERT fine-tuné.
+"""Démo locale : prédire la note d'un avis de livre (1 à 5 étoiles) avec le modèle BERT fine-tuné.
 
-En local (depuis la racine du projet, modèle dans models/bert/) :
+Utilisation (depuis la racine du projet) :
     python demo/app.py
 
-Sur Hugging Face Spaces, le modèle est téléchargé depuis le Hub (variable MODEL_ID).
+Le modèle est pris dans models/bert/ s'il existe, sinon téléchargé depuis le Hugging Face Hub.
+La démo en ligne (demo/space/) fait la même chose directement dans le navigateur.
 """
 
 import os
@@ -14,7 +15,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 DOSSIER_LOCAL = Path(__file__).resolve().parents[1] / "models" / "bert"
-MODEL_ID = os.environ.get("MODEL_ID", "mouhssine572/bert-avis-livres")
+MODEL_ID = os.environ.get("MODEL_ID", "mouhssineB/bert-avis-livres")
 MAX_LEN = 128  # longueur utilisée pendant l'entraînement
 
 source = DOSSIER_LOCAL if DOSSIER_LOCAL.exists() else MODEL_ID
