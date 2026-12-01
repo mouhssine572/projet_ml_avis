@@ -27,9 +27,9 @@ EXEMPLES = [
     ("« A wonderful story, I highly recommend it… »", 5),
 ]
 
-MODELES = ["BERT fine-tuné", "TF-IDF optimisé + LinearSVC", "MiniLM + régression logistique",
+MODELES = ["RoBERTa fine-tuné", "BERT fine-tuné", "TF-IDF optimisé + LinearSVC", "MiniLM + régression logistique",
            "Baseline - classe majoritaire"]
-NOMS_COURTS = {"BERT fine-tuné": "BERT", "TF-IDF optimisé + LinearSVC": "TF-IDF + SVM",
+NOMS_COURTS = {"RoBERTa fine-tuné": "RoBERTa", "BERT fine-tuné": "BERT", "TF-IDF optimisé + LinearSVC": "TF-IDF + SVM",
                "MiniLM + régression logistique": "MiniLM", "Baseline - classe majoritaire": "Baseline"}
 
 
@@ -47,7 +47,7 @@ def main():
     # Titre
     fig.text(0.06, 0.84, "Prédire la note d'un avis de livre", fontsize=34, weight="bold",
              color=TEXTE)
-    fig.text(0.06, 0.765, "à partir de son texte, de 1 à 5 étoiles  ·  NLP  ·  TF-IDF, MiniLM, BERT",
+    fig.text(0.06, 0.765, "à partir de son texte, de 1 à 5 étoiles  ·  NLP  ·  TF-IDF, MiniLM, BERT, RoBERTa",
              fontsize=17, color=TEXTE_SECONDAIRE)
 
     # Exemples de prédictions
@@ -79,7 +79,7 @@ def main():
         side.set_visible(False)
 
     # Chiffres clés
-    chiffres = [("0,57", "F1 macro en 5 classes"), ("86,6 %", "d'accuracy en 3 classes"),
+    chiffres = [("0,62", "F1 macro en 5 classes"), ("90,0 %", "d'accuracy en 3 classes"),
                 ("3 M", "d'avis Amazon")]
     for i, (valeur, legende) in enumerate(chiffres):
         x = 0.06 + i * 0.30
