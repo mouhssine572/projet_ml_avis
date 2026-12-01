@@ -9,6 +9,7 @@ En 3 classes : négatif (1-2), neutre (3), positif (4-5).
 
 | Modèle | F1 macro (5 classes) | Accuracy (5 classes) | F1 macro (3 classes) | Accuracy (3 classes) |
 |---|---|---|---|---|
+| RoBERTa fine-tuné | 0.619 | 70.5 % | 0.770 | 90.0 % |
 | BERT fine-tuné | 0.571 | 66.6 % | 0.726 | 86.6 % |
 | TF-IDF optimisé + LinearSVC | 0.516 | 64.0 % | 0.669 | 83.4 % |
 | TF-IDF optimisé + Régression logistique | 0.514 | 61.8 % | 0.671 | 83.1 % |

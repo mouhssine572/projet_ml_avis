@@ -1,0 +1,15 @@
+{
+  "modele": "RoBERTa fine-tuné",
+  "n_test": 20635,
+  "accuracy": 0.7047,
+  "f1_macro": 0.6186,
+  "f1_par_note": {
+    "1": 0.7353,
+    "2": 0.4983,
+    "3": 0.521,
+    "4": 0.5082,
+    "5": 0.8302
+  },
+  "accuracy_3_classes": 0.9002,
+  "f1_macro_3_classes": 0.7699
+}
