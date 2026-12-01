@@ -46,7 +46,7 @@
 <main>
   <h1>Prédire la note d'un avis de livre</h1>
   <p class="intro">
-    Un modèle BERT fine-tuné sur 100 000 avis Amazon de livres prédit la note donnée par le lecteur,
+    Un modèle RoBERTa fine-tuné sur 100 000 avis Amazon de livres prédit la note donnée par le lecteur,
     de 1 à 5 étoiles. Le modèle tourne directement dans votre navigateur.
     <a href="https://github.com/mouhssine572/projet_ml_avis">Code du projet</a>
   </p>
@@ -56,12 +56,12 @@
     <textarea id="avis" placeholder="Écrire un avis sur un livre..."></textarea>
     <div class="exemples" id="exemples"></div>
     <button id="predire" disabled>Prédire la note</button>
-    <span id="statut">Chargement du modèle (environ 110 Mo, une seule fois)...</span>
+    <span id="statut">Chargement du modèle (environ 125 Mo, une seule fois)...</span>
     <div id="resultat" aria-live="polite"></div>
   </div>
 
   <p class="pied">
-    Sur le jeu de test (20 635 avis) : F1 macro de 0,57 en 5 classes, 86,6 % d'accuracy en
+    Sur le jeu de test (20 635 avis) : F1 macro de 0,62 en 5 classes, 90,0 % d'accuracy en
     négatif / neutre / positif. Version compressée du modèle (int8) pour le navigateur.
   </p>
 </main>
@@ -70,8 +70,8 @@
 import { AutoModelForSequenceClassification, AutoTokenizer }
   from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
 
-const MODELE = "mouhssineB/bert-avis-livres";
-const MAX_LEN = 128;  // longueur utilisée pendant l'entraînement
+const MODELE = "mouhssineB/roberta-avis-livres";
+const MAX_LEN = 256;  // longueur utilisée pendant l'entraînement
 
 const EXEMPLES = [
   "A wonderful story, I highly recommend it to anyone who loves history.",
