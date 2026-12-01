@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: Prédire la note (1 à 5 étoiles) d'un avis de livre avec RoBERTa
+short_description: Note (1 à 5 étoiles) d'un avis de livre avec RoBERTa
 ---
 
 # Prédire la note d'un avis de livre
