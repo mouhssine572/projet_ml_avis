@@ -11,9 +11,9 @@
 
 À partir du texte d'un avis Amazon sur un livre, le modèle prédit la note donnée
 (de 1 à 5 étoiles). Le projet compare des approches de plus en plus riches, du TF-IDF
-au fine-tuning de BERT, toutes évaluées sur le même jeu de test.
+au fine-tuning de BERT et RoBERTa, toutes évaluées sur le même jeu de test.
 
-**Meilleur résultat : BERT fine-tuné, F1 macro de 0,57 en 5 classes et 86,6 % d'accuracy
+**Meilleur résultat : RoBERTa fine-tuné, F1 macro de 0,62 en 5 classes et 90,0 % d'accuracy
 en 3 classes** (négatif / neutre / positif), contre 0,15 pour un modèle qui prédit toujours 5.
 
 Exemples de prédictions du modèle BERT (probabilité de la note prédite) :
@@ -66,7 +66,8 @@ Tous les modèles sont évalués sur le même jeu de test : 20 635 avis jamais v
 
 | Modèle | F1 macro (5 classes) | Accuracy (5 classes) | F1 macro (3 classes) | Accuracy (3 classes) |
 |---|---|---|---|---|
-| **BERT fine-tuné** | **0.571** | **66.6 %** | **0.726** | **86.6 %** |
+| **RoBERTa fine-tuné** | **0.619** | **70.5 %** | **0.770** | **90.0 %** |
+| BERT fine-tuné | 0.571 | 66.6 % | 0.726 | 86.6 % |
 | TF-IDF optimisé + LinearSVC | 0.516 | 64.0 % | 0.669 | 83.4 % |
 | TF-IDF optimisé + Régression logistique | 0.514 | 61.8 % | 0.671 | 83.1 % |
 | TF-IDF optimisé + Naive Bayes | 0.488 | 62.5 % | 0.644 | 82.5 % |
@@ -79,7 +80,7 @@ Tous les modèles sont évalués sur le même jeu de test : 20 635 avis jamais v
 
 <p align="center">
   <img src="results/figures/comparaison_modeles.png" alt="Comparaison des modèles" width="49%">
-  <img src="results/figures/confusion_bert_fine_tune.png" alt="Matrice de confusion de BERT" width="45%">
+  <img src="results/figures/confusion_roberta_fine_tune.png" alt="Matrice de confusion de RoBERTa" width="45%">
 </p>
 
 Détail des modèles :
@@ -90,6 +91,9 @@ Détail des modèles :
 - **MiniLM** : embeddings de phrases (`all-MiniLM-L6-v2`), d'abord par similarité avec des
   avis de référence de chaque note, puis avec une régression logistique entraînée dessus.
 - **BERT** (`bert-base-uncased`) fine-tuné sur les 100 000 avis du train, avis coupés à 128 tokens.
+- **RoBERTa** (`roberta-base`) fine-tuné sur les mêmes avis, coupés à 256 tokens, avec arrêt
+  anticipé sur la validation (GPU T4 sur Colab). Il gagne 5 points de F1 macro sur BERT, et
+  progresse sur toutes les notes, surtout les notes intermédiaires (2, 3 et 4) les plus difficiles.
 
 ## Ce que montre l'analyse des erreurs
 
@@ -118,12 +122,12 @@ L'[analyse des erreurs de BERT](notebooks/07_bert_analyse_erreurs.ipynb) montre 
 - **Choisir la métrique selon les données** : sur des classes déséquilibrées, l'accuracy
   est trompeuse, une baseline qui prédit toujours 5 atteint déjà 60 %.
 - **Un modèle classique bien réglé reste solide** : le TF-IDF optimisé n'est qu'à 5 points
-  de BERT, pour un entraînement d'environ une minute sur CPU, sans GPU.
+  de BERT (10 de RoBERTa), pour un entraînement d'environ une minute sur CPU, sans GPU.
 - **Analyser les erreurs plutôt que s'arrêter à un score**, pour savoir si la limite vient
   du modèle ou du problème lui-même.
 
-**Limites et pistes** : traiter les avis longs (`max_len` plus grand ou découpage en morceaux),
-essayer un modèle plus grand comme RoBERTa (le notebook est prêt), et utiliser une métrique
+**Limites et pistes** : traiter les avis longs (découpage en morceaux au-delà de 256 tokens),
+essayer un modèle plus grand (`roberta-large`), et utiliser une métrique
 qui tient compte de l'écart en étoiles (se tromper d'une étoile est moins grave que de quatre).
 
 ## Lancer le projet
