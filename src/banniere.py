@@ -20,7 +20,7 @@ TEXTE = "#191919"
 TEXTE_SECONDAIRE = "#5f5f5f"
 JAUNE = "#f2b01e"
 
-# Exemples réels : notes prédites par le modèle BERT (voir README)
+# Exemples réels : notes prédites par le modèle RoBERTa (voir README)
 EXEMPLES = [
     ("« Waste of money, the plot is predictable… »", 1),
     ("« Not bad, but the second half drags… »", 3),
@@ -52,7 +52,7 @@ def main():
 
     # Exemples de prédictions
     carte(fig, 0.06, 0.26, 0.47, 0.42)
-    fig.text(0.085, 0.615, "Prédictions du modèle BERT", fontsize=14, weight="bold", color=TEXTE)
+    fig.text(0.085, 0.615, "Prédictions du modèle RoBERTa", fontsize=14, weight="bold", color=TEXTE)
     for i, (avis, note) in enumerate(EXEMPLES):
         y = 0.54 - i * 0.105
         fig.text(0.085, y, avis, fontsize=13, color=TEXTE, style="italic", va="center")

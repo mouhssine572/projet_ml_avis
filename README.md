@@ -16,19 +16,19 @@ au fine-tuning de BERT et RoBERTa, toutes évaluées sur le même jeu de test.
 **Meilleur résultat : RoBERTa fine-tuné, F1 macro de 0,62 en 5 classes et 90,0 % d'accuracy
 en 3 classes** (négatif / neutre / positif), contre 0,15 pour un modèle qui prédit toujours 5.
 
-Exemples de prédictions du modèle BERT (probabilité de la note prédite) :
+Exemples de prédictions du modèle RoBERTa (probabilité de la note prédite) :
 
 | Avis | Note prédite |
 |---|---|
-| *Waste of money, the plot is predictable and the characters are flat.* | **1 ★** (91 %) |
-| *Not bad, but the second half drags and the ending felt rushed.* | **3 ★** (85 %) |
-| *A wonderful story, I highly recommend it to anyone who loves history.* | **5 ★** (89 %) |
+| *Waste of money, the plot is predictable and the characters are flat.* | **1 ★** (90 %) |
+| *Not bad, but the second half drags and the ending felt rushed.* | **3 ★** (93 %) |
+| *A wonderful story, I highly recommend it to anyone who loves history.* | **5 ★** (80 %) |
 
 ## Démo
 
 **[Tester le modèle en ligne](https://huggingface.co/spaces/mouhssineB/note-avis-livres)** : on écrit
 un avis, la page affiche la note prédite et la probabilité de chaque note. Le modèle
-([mouhssineB/bert-avis-livres](https://huggingface.co/mouhssineB/bert-avis-livres)) tourne directement
+([mouhssineB/roberta-avis-livres](https://huggingface.co/mouhssineB/roberta-avis-livres)) tourne directement
 dans le navigateur, dans une version compressée.
 
 En local, avec le modèle complet :
